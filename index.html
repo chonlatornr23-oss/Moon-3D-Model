@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon 3D Model</title>
+
+    <!-- โหลด Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌙 Moon 3D Model</h1>
+        <p class="subtitle">ลากหมุน, ซูม และสัมผัสดวงจันทร์ในมุมมองใหม่</p>
+
+        <model-viewer src="moon.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1.18" shadow-softness="0.79" exposure="1.29" camera-orbit="162deg 70.1deg 4.047m" field-of-view="30deg"
+            auto-rotate loading="eager">
+            <div class="progress-bar hide" slot="progress-bar">
+                <div class="update-bar"></div>
+            </div>
+            <button slot="ar-button" id="ar-button">
+                📱 View in your space
+            </button>
+            <div id="ar-prompt">
+                <img src="https://modelviewer.dev/shared-assets/icons/hand.png">
+            </div>
+        </model-viewer>
+    </div>
+
+    <script>
+        const modelViewer = document.querySelector('model-viewer');
+        const progressBar = document.querySelector('.progress-bar');
+        const updateBar = document.querySelector('.update-bar');
+
+        // แสดง progress bar ขณะโหลด
+        modelViewer.addEventListener('progress', (event) => {
+            const progress = event.detail.totalProgress;
+            updateBar.style.width = `${progress * 100}%`;
+
+            if (progress === 1) {
+                progressBar.classList.add('hide');
+            }
+        });
+
+        // เมื่อโหลดเสร็จ
+        modelViewer.addEventListener('load', () => {
+            console.log('✅ Moon model loaded successfully!');
+        });
+
+        // จัดการ error
+        modelViewer.addEventListener('error', (event) => {
+            console.error('❌ Error loading model:', event);
+            alert('ไม่สามารถโหลดโมเดลได้ กรุณาตรวจสอบว่ามีไฟล์ moon.glb อยู่ในโฟลเดอร์เดียวกัน');
+        });
+    </script>
+</body>
+
+</html>
